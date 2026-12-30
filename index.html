@@ -179,7 +179,6 @@
             font-size: 12px;
             cursor: pointer;
         }
-        /* Карточка оплаты по СБП */
         .sbp-card {
             background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
             border: 1px solid rgba(244, 194, 194, 0.35);
@@ -307,7 +306,6 @@
 </head>
 <body>
 
-    <!-- ВКЛАДКА 1: КАТАЛОГ -->
     <div id="shop-screen" class="screen active">
         <div class="header">
             <h2>✨ Lingerie & Home</h2>
@@ -336,7 +334,6 @@
         <div id="catalog" class="grid"><p style="color:#a19498;">Загрузка каталога...</p></div>
     </div>
 
-    <!-- ВКЛАДКА 2: ИЗБРАННОЕ -->
     <div id="fav-screen" class="screen">
         <div class="header">
             <h2>❤️ Избранное</h2>
@@ -344,7 +341,6 @@
         <div id="fav-grid" class="grid"></div>
     </div>
 
-    <!-- ВКЛАДКА 3: КОРЗИНА И СБП-ОПЛАТА -->
     <div id="checkout-screen" class="screen">
         <div class="header">
             <h2>🛍️ Оформление заказа</h2>
@@ -369,7 +365,6 @@
                 <option value="cash">💵 Оплата при получении</option>
             </select>
 
-            <!-- Блок реквизитов СБП -->
             <div id="sbp-block" class="sbp-card">
                 <div class="sbp-header">
                     <span>⚡ Перевод по СБП</span>
@@ -399,7 +394,6 @@
         </div>
     </div>
 
-    <!-- ВКЛАДКА 4: ИНФО -->
     <div id="info-screen" class="screen">
         <div class="header">
             <h2>ℹ️ О шоуруме</h2>
@@ -418,13 +412,11 @@
         </div>
     </div>
 
-    <!-- ВКЛАДКА 5: АДМИН-ПАНЕЛЬ -->
     <div id="admin-screen" class="screen">
         <div class="header">
             <h2>⚙️ Управление</h2>
         </div>
 
-        <!-- Настройка реквизитов СБП прямо из приложения -->
         <div class="admin-box">
             <h3 style="margin-top:0; color:#f4c2c2;">💳 Реквизиты для приёма СБП</h3>
             <input type="text" id="admin-sbp-phone" placeholder="Ваш номер для СБП (+7 999 123-45-67)">
@@ -456,7 +448,6 @@
         <div id="admin-list"></div>
     </div>
 
-    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
     <div class="tab-bar">
         <button class="tab-item active" id="tab-shop" onclick="switchTab('shop-screen', this)">
             <span class="tab-icon">✨</span>
@@ -491,7 +482,6 @@
         let selectedBlob = null;
         let receiptFileBlob = null;
 
-        // Настройки СБП (по умолчанию, можно менять в админке)
         let sbpConfig = JSON.parse(localStorage.getItem("lingerie_sbp_cfg")) || {
             phone: "+7 (999) 000-00-00",
             bank: "Т-Банк / Сбербанк"
